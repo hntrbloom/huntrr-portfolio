@@ -78,10 +78,13 @@ try {
   if (japanPhotos.length === 0) assert.ok(about.includes('More photos from the trip are coming soon.'), 'The empty gallery should be honest about missing photos');
   for (const photo of japanPhotos) assert.ok(about.includes(escape(photo.src)) && (!photo.caption || about.includes(escape(photo.caption))), 'Saved photos and captions should be visible to visitors');
   const css = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
-  assert.ok(!/gradient\s*\(/i.test(css), 'No CSS gradients');
+  const siteStyles = css.match(/^\.site\s*\{([^}]*)\}/m)?.[1] ?? '';
+  assert.match(siteStyles, /background-image:\s*radial-gradient\(circle at 7\.5px 7\.5px, var\(--dots\) 0\.6px, transparent 0\.6px\);/, 'Use subtle dots that render at standard pixel density');
+  assert.match(siteStyles, /background-size:\s*16px 16px;/, 'Repeat the background dots every 16px');
+  assert.doesNotMatch(css.replace(siteStyles, ''), /gradient\s*\(/i, 'Limit gradients to the shared site background');
   assert.ok(css.includes('prefers-reduced-motion: reduce'), 'Respect reduced motion');
   const borderTokens = [...css.matchAll(/border(?:-(?:top|right|bottom|left|inline)(?:-color)?)?\s*:[^;}]*var\(--([a-z-]+)\)/g)].map(match => match[1]);
-  assert.ok(borderTokens.every(token => ['border', 'gray', 'light-gray', 'muted-gray'].includes(token)), 'Border colors must use grayscale tokens');
+  assert.ok(borderTokens.every(token => ['border', 'gray', 'light-gray', 'muted-gray', 'outline'].includes(token)), 'Border colors must use neutral tokens');
   console.log('PASS retained content, project notes, navigation, palette, and reduced motion');
 } finally {
   await server.close();
