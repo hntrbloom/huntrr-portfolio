@@ -67,7 +67,7 @@ Verify each URL by opening it directly and refreshing:
 - `/projects/ai-data`
 - `/projects/business-tools`
 - `/projects/3d-printing`
-- `/projects/huntrr-workspace`
+- `/projects/huntrr-os`
 - `/projects/nailsbyhuntrr-precision-nail-design`
 - `/projects/miniature-3d-modeling-fabrication`
 - `/skills`

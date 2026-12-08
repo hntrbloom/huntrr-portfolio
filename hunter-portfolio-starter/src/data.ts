@@ -38,6 +38,7 @@ export const japanTrip = {
 
 export const projectCategories = ['Software', 'AI & Data', '3D Fabrication', 'Precision Design'] as const;
 export type Category = (typeof projectCategories)[number];
+export const huntrrOsProjectId = 'huntrr-os';
 
 export type ProjectPhoto = {
   src: string;
@@ -58,13 +59,24 @@ type ProjectBreakdown = {
   transferableSkills: string;
 };
 
+type ShowcaseSection = { title: string; description: string };
+
 export type ProjectShowcaseContent = {
   image: ProjectPhoto;
   overview: string[];
-  workflow: { title: string; description: string }[];
+} & ({
+  kind: 'fabrication';
+  workflow: ShowcaseSection[];
   competencies: string[];
   statement: string;
-};
+} | {
+  kind: 'application';
+  features: ShowcaseSection[];
+  development: string[];
+  implementation: string;
+  evolution: string[];
+  snapshot: string;
+});
 
 export type Project = {
   id: string;
@@ -171,43 +183,55 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'huntrr-workspace',
-    title: 'huntrr-workspace',
+    id: huntrrOsProjectId,
+    title: 'huntrr.os',
     categories: ['Software'],
-    yearLabel: 'Personal web app',
-    subtitle: 'A personal dashboard for planning, habits, and creative projects',
-    description:
-      'An all-in-one workspace that brings together a daily agenda, calendar, daily logs, shopping lists, habit tracking, goals, notes, and creative project tools in a custom pink interface.',
-    stack: ['React', 'TypeScript', 'Firebase', 'Tailwind CSS', 'Vite'],
-    notes: [
-      'Bring everyday planning tools together through a shared sidebar and dashboard.',
-      'Organize daily schedules and upcoming events alongside monthly calendar views.',
-      'Keep daily logs, shopping lists, habits, goals, and notes within one workspace.',
-      'Include tools for client receipts, prints, 3D models, and a character wiki.',
-      'Develop a custom interface with a pink polka-dot background, rounded panels, and responsive layouts.',
+    yearLabel: 'Full-Stack Application Development & Personal Productivity Systems',
+    subtitle: 'A personal operating system for everyday life.',
+    description: 'A retro-inspired productivity application that brings task management, scheduling, habit tracking, digital notebooks, and cloud synchronization into one environment.',
+    stack: [
+      'Full-Stack Web Development', 'React', 'TypeScript', 'UI/UX Design', 'Responsive Web Design',
+      'Application Architecture', 'State Management', 'Data Persistence', 'Cloud Synchronization',
+      'Software Debugging', 'Quality Assurance', 'Version Control', 'Git & GitHub',
+      'AI-Assisted Development', 'Iterative Software Development',
     ],
-    codeUrl: 'https://github.com/hntrbloom/huntrr-workspace',
-    screenshot: '/images/huntrr-workspace.png',
-    photos: [
-      {
-        src: '/images/huntrr-workspace-japan-shrine-selfie.jpg',
-        alt: 'A selfie in front of a traditional Japanese gate, with stone steps and trees in the background.',
-        caption: 'At the shrine steps',
-        width: 2880, height: 2160,
+    demoUrl: 'https://huntrr-os.ai.studio/',
+    showcase: {
+      kind: 'application',
+      image: {
+        src: '/images/huntrr-os-home.png',
+        alt: 'huntrr.os home screen with a command center, task and habit summaries, app modules, cloud sync status, and a development history shortcut.',
+        width: 1915,
+        height: 905,
       },
-      {
-        src: '/images/huntrr-workspace-japan-instant-prints.jpg',
-        alt: 'Two instant photo prints on a wooden table, showing a Japanese garden with a pond and a white castle.',
-        caption: 'Garden and castle keepsakes',
-        width: 2944, height: 2160,
-      },
-      {
-        src: '/images/huntrr-workspace-japan-night-car.jpg',
-        alt: 'A traveler standing beside a white sports car on a city street in Japan at night.',
-        caption: 'City lights and a white sports car',
-        width: 2267, height: 2160,
-      },
-    ],
+      overview: [
+        'huntrr.os is a custom-built personal productivity environment designed to centralize the tools I use to organize my everyday life. Inspired by nostalgic desktop operating systems, the application combines modern web development with a minimal, retro-inspired interface.',
+        'Rather than relying on multiple disconnected productivity applications, I developed a unified environment that integrates task management, scheduling, habit tracking, digital notebooks, and personal organization.',
+        'The application is an ongoing independent software development project that demonstrates my experience with interface design, application architecture, data persistence, cloud synchronization, AI-assisted development, debugging, and iterative software improvement.',
+        'Every feature is designed around practical, everyday usability, with the application continuously evolving based on my own experience using it.',
+      ],
+      features: [
+        { title: 'Command Center', description: 'A home dashboard for daily intentions, task completion, habit statistics, upcoming activities, and quick access to app modules.' },
+        { title: 'To-Dos', description: 'Categorized checklists with custom colors, daily priorities, and subtasks. Open tasks stay available across days until they are completed.' },
+        { title: 'Calendar', description: 'Monthly, weekly, and daily views, with customizable event categories and colors that coordinate with task categories.' },
+        { title: 'Habit Tracking', description: 'Flexible schedules, estimated next dates, and a separate completion log. The app uses the log to show activity history and progress statistics.' },
+        { title: 'Digital Library', description: 'A virtual bookshelf of digital notebooks with lined and grid paper, two-page spreads on larger screens, and single-page reading on phones.' },
+        { title: 'Cloud Synchronization', description: 'Signed-in profiles can sync saved workspace data through Cloud Firestore. Device storage also keeps a local copy.' },
+        { title: 'Development History', description: 'A revision timeline that records versions, feature changes, and fixes, with a side-by-side code diff viewer.' },
+        { title: 'Personalization & Settings', description: 'Profile customization, themes, display options, reminders, and focus timer preferences.' },
+      ],
+      development: [
+        'Developing huntrr.os has given me practical experience throughout the software development lifecycle, from initial concept development and interface prototyping to feature implementation, debugging, testing, and continuous refinement.',
+        'I approach the application as a living software project rather than a static demonstration. As I identify usability issues or new requirements through everyday use, I develop solutions, evaluate their effectiveness, and refine the application accordingly.',
+        'This process has strengthened my understanding of how individual software components interact within a larger system, particularly when managing persistent data, responsive interfaces, interconnected features, and application state.',
+      ],
+      implementation: 'The current application uses React, TypeScript, Vite, and Tailwind CSS. Firebase Authentication provides Google sign-in, and Cloud Firestore stores workspace data for synchronization. The app is published through Google AI Studio.',
+      evolution: [
+        'The project began as a personal workspace. I integrated planning tools into shared workflows and redesigned the interface around a retro desktop, a command center, and dedicated modules.',
+        'As the app evolved, I adapted the layouts for phones, tablets, and desktops and worked on improving saved state and synchronization. I use everyday workflows to test usability, diagnose problems, and refine features. Semantic versioning and the in-app revision timeline make those changes easier to track.',
+      ],
+      snapshot: 'The screenshot shows a development snapshot from version 1.5.0 with 29 recorded revisions.',
+    },
   },
   {
     id: 'nailsbyhuntrr-precision-nail-design',
@@ -242,6 +266,7 @@ export const projects: Project[] = [
     description: 'Designing, prototyping, and producing small-scale 3D-printed products with an emphasis on accuracy and surface quality.',
     stack: ['3D Modeling', 'Digital Sculpting', 'AI-Assisted Design', 'Tripo AI', 'Blender', 'SolidWorks', 'STL Workflows', 'Bambu Studio', 'Additive Manufacturing', 'FDM 3D Printing', 'Rapid Prototyping', 'Mesh Refinement', 'Hardware Troubleshooting', 'Quality Control', 'Iterative Product Development'],
     showcase: {
+      kind: 'fabrication',
       image: {
         src: '/images/projects/miniature-3d-modeling-fabrication/model-collection.png',
         alt: 'A grid of small 3D models in grayscale and pastel colors, including charms, accessories, figures, and miniature objects.',

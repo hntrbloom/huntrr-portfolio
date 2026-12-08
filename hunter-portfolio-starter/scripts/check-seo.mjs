@@ -8,7 +8,8 @@ const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const expectedPaths = ['/', '/about', '/projects', '/skills', '/experience', '/contact', '/resume', ...projects.map(project => `/projects/${project.id}`)];
 assert.deepEqual(urls.map(url => new URL(url).pathname).sort(), expectedPaths.sort(), 'Sitemap should include every main page and project');
-assert.ok(urls.includes('https://huntrr.dev/projects/huntrr-workspace'), 'Sitemap should include huntrr-workspace');
+assert.ok(urls.includes('https://huntrr.dev/projects/huntrr-os'), 'Sitemap should include huntrr.os');
+assert.ok(!urls.includes('https://huntrr.dev/projects/huntrr-workspace'), 'Sitemap should omit the redirect URL');
 assert.equal(new Set(urls).size, urls.length, 'Sitemap should not repeat pages');
 
 for (const url of urls) {

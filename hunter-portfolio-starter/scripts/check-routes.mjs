@@ -11,7 +11,7 @@ import { createServer } from 'vite';
 const server = await createServer({ cacheDir: path.join(os.tmpdir(), 'hunter-portfolio-route-check-cache'), optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom' });
 try {
   const { default: App } = await server.ssrLoadModule('/src/App.tsx');
-  const { projects, projectCategories, profile, skillGroups, experiences, education, japanTrip } = await server.ssrLoadModule('/src/data.ts');
+  const { projects, projectCategories, huntrrOsProjectId, profile, skillGroups, experiences, education, japanTrip } = await server.ssrLoadModule('/src/data.ts');
   const { getPageMetadata, seoPages, site } = await server.ssrLoadModule('/src/seo.ts');
   const pages = [
     ['/', 'HELLO, WORLD_'], ['/about', 'A curious mind.'], ['/projects', 'Things I&#x27;ve'],
@@ -25,6 +25,7 @@ try {
   for (const [path, content] of pages) {
     const markup = render(path);
     assert.ok(!/huntrr[. _-]space/i.test(markup), `${path} should not advertise the removed project or old domain`);
+    assert.doesNotMatch(markup, /huntrr[. _-]+workspace/i, `${path} should use current huntrr.os branding`);
     assert.ok(markup.includes(content), `${path} should render its own content`);
     assert.equal((markup.match(/<h1[ >]/g) || []).length, 1, `${path} should have one primary heading`);
     for (const href of ['/', '/about', '/projects', '/skills', '/experience', '/contact', '/resume']) {
@@ -60,6 +61,26 @@ try {
     const details = render(`/projects/${project.id}`);
     for (const note of project.notes ?? []) assert.ok(details.includes(escape(note)), `Detail page should retain ${project.title} notes`);
   }
+  const osProject = projects.find(project => project.id === huntrrOsProjectId);
+  const osPath = `/projects/${huntrrOsProjectId}`;
+  const osDetails = render(osPath);
+  const osShowcase = osProject.showcase;
+  assert.equal(osShowcase.kind, 'application');
+  for (const page of ['/', '/projects', '/about', '/experience']) {
+    assert.ok(render(page).includes(`href="${osPath}"`), `${page} should link to the updated project`);
+  }
+  for (const heading of ['Application features', 'Building My Own Digital Environment', 'Technical competencies', 'An Evolving Software Project']) {
+    assert.ok(osDetails.includes(`<h2>${heading}</h2>`), `The application showcase should include ${heading}`);
+  }
+  assert.equal(osShowcase.features.length, 8, 'Keep all eight verified features');
+  for (const content of [...osShowcase.overview, ...osShowcase.features.flatMap(feature => [feature.title, feature.description]), ...osShowcase.development, osShowcase.implementation, ...osShowcase.evolution, osShowcase.snapshot]) {
+    assert.ok(osDetails.includes(escape(content)), 'Render the complete application showcase');
+  }
+  assert.ok(osDetails.includes(`href="${osProject.demoUrl}"`), 'Link to the published application');
+  assert.ok(osDetails.includes(`src="${osShowcase.image.src}"`), 'Show the current interface screenshot');
+  const screenshot = await readFile(new URL(`../public${osShowcase.image.src}`, import.meta.url));
+  assert.equal(screenshot.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+  assert.deepEqual([screenshot.readUInt32BE(16), screenshot.readUInt32BE(20)], [osShowcase.image.width, osShowcase.image.height], 'Reserve the original screenshot aspect ratio');
   for (const [id, categories] of [
     ['nailsbyhuntrr-precision-nail-design', ['Precision Design']],
     ['miniature-3d-modeling-fabrication', ['3D Fabrication', 'Precision Design']],

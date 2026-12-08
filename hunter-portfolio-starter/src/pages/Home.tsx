@@ -1,6 +1,6 @@
 import UiIcon from '../components/UiIcon';
 import { Link } from 'react-router';
-import { profile, projects } from '../data';
+import { huntrrOsProjectId, profile, projects } from '../data';
 import ProjectCard from '../components/ProjectCard';
 import RetroBox, { Badge } from '../components/RetroBox';
 
@@ -26,7 +26,7 @@ export default function Home() {
     </RetroBox>
     <RetroBox title="Featured project" icon="▧" action={<Link to="/projects">view all ({projects.length}) →</Link>} className="featured-box">
       <p className="box-intro">From my digital workbench.</p>
-      <div className="projects-grid featured-projects">{projects.filter(project => project.id === 'huntrr-workspace').map(project => <ProjectCard key={project.id} project={project} index={projects.indexOf(project)} />)}</div>
+      <div className="projects-grid featured-projects">{projects.filter(project => project.id === huntrrOsProjectId).map(project => <ProjectCard key={project.id} project={project} index={projects.indexOf(project)} />)}</div>
     </RetroBox>
     <RetroBox title="Little life updates" icon="✧" className="life-updates-box">
       <ul className="updates-list"><li><span aria-hidden="true">☆</span><div><Link to="/experience">A new chapter</Link><p>Associate of Applied Science, 2026.</p></div></li><li><span aria-hidden="true">♡</span><div><Link to="/skills">Always learning</Link><p>Software, AI, and hands-on engineering.</p></div></li></ul>
