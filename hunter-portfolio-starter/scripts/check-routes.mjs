@@ -65,6 +65,8 @@ try {
   const osPath = `/projects/${huntrrOsProjectId}`;
   const osDetails = render(osPath);
   const osShowcase = osProject.showcase;
+  const firstProjectLink = gallery.match(/<article class="project-card">[\s\S]*?<h3><a href="([^"]+)"/)?.[1];
+  assert.equal(firstProjectLink, osPath, 'Lead the project gallery with the featured huntrr.os project');
   assert.equal(osShowcase.kind, 'application');
   for (const page of ['/', '/projects', '/about', '/experience']) {
     assert.ok(render(page).includes(`href="${osPath}"`), `${page} should link to the updated project`);
