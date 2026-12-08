@@ -4,6 +4,7 @@ import { projects } from '../data';
 import RetroBox, { Badge } from '../components/RetroBox';
 import ProjectArtwork from '../components/ProjectArtwork';
 import ProjectPhotoGallery from '../components/ProjectPhotoGallery';
+import ProjectShowcase from '../components/ProjectShowcase';
 
 export default function ProjectDetail() {
   const { projectId } = useParams();
@@ -12,14 +13,14 @@ export default function ProjectDetail() {
   if (!project) return <RetroBox title="Project not found" icon="?">
     <h1 className="page-heading">This project isn’t here.</h1><p>Explore the gallery to find something I’ve been working on.</p><Link className="button" to="/projects">← Back to projects</Link>
   </RetroBox>;
-  const { breakdown } = project;
+  const { breakdown, showcase } = project;
   const skillTags = <div className="tags">{project.stack.map(skill => <Badge key={skill} to="/skills">{skill}</Badge>)}</div>;
   return <>
     <Link className="text-link" to="/projects">← Back to the project gallery</Link>
     <RetroBox title="From Hunter's workbench" icon="▧">
       <div className="project-meta"><span>{project.categories.join(' · ')}</span><span>{project.yearLabel}</span></div>
       <h1 className="page-heading">{project.title}</h1><p className="section-description">{project.subtitle ?? project.description}</p>
-      {breakdown ? <>
+      {showcase ? <ProjectShowcase title={project.title} showcase={showcase} photos={project.photos ?? []} skills={project.stack} /> : breakdown ? <>
         <section className="project-breakdown-section">
           <h2>Project overview</h2>
           {breakdown.overview.map(paragraph => <p key={paragraph}>{paragraph}</p>)}

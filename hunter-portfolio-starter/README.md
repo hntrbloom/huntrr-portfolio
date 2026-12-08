@@ -61,7 +61,7 @@ The Japan scrapbook editor saves photos and captions through the local Vite deve
    | Project | Folder |
    | --- | --- |
    | NailsByHuntrr — Precision Nail Design | `public/images/projects/nailsbyhuntrr-precision-nail-design/` |
-   | Miniature 3D Modeling & Fabrication | `public/images/projects/miniature-3d-modeling-fabrication/` |
+   | 3D Modeling & Digital Fabrication | `public/images/projects/miniature-3d-modeling-fabrication/` |
 
 2. In `src/data.ts`, find the project by its title and add an entry to its `photos` array. Use the public URL starting with `/images/`, the image's actual pixel dimensions, and a short alt description. The caption is optional. For example:
 

@@ -66,15 +66,32 @@ try {
   ]) {
     const project = projects.find(item => item.id === id);
     assert.deepEqual(project?.categories, categories, `Keep the intended filters for ${id}`);
-    const details = render(`/projects/${id}`);
-    for (const heading of ['Project overview', 'Design and production process', 'Tools and materials', 'Challenges and problem-solving', 'Quality control and attention to detail', 'Completed work gallery', 'Transferable technical skills']) {
-      assert.ok(details.includes(`<h2>${heading}</h2>`), `${id} should include ${heading}`);
-    }
-    for (const paragraph of project.breakdown.overview) {
-      assert.ok(details.includes(escape(paragraph)), `${id} should display its full overview`);
-    }
-    if (project.photos.length === 0) assert.ok(details.includes('Product photos coming soon.'), 'An empty gallery should explain that photos are pending');
   }
+  const nails = projects.find(project => project.id === 'nailsbyhuntrr-precision-nail-design');
+  const nailDetails = render(`/projects/${nails.id}`);
+  for (const heading of ['Project overview', 'Design and production process', 'Tools and materials', 'Challenges and problem-solving', 'Quality control and attention to detail', 'Completed work gallery', 'Transferable technical skills']) {
+    assert.ok(nailDetails.includes(`<h2>${heading}</h2>`), `The nail project should include ${heading}`);
+  }
+  for (const paragraph of nails.breakdown.overview) assert.ok(nailDetails.includes(escape(paragraph)), 'Keep the full nail project overview');
+  if (nails.photos.length === 0) assert.ok(nailDetails.includes('Product photos coming soon.'), 'An empty gallery should explain that photos are pending');
+
+  const fabrication = projects.find(project => project.id === 'miniature-3d-modeling-fabrication');
+  const fabricationDetails = render(`/projects/${fabrication.id}`);
+  const { image, overview, workflow, competencies, statement } = fabrication.showcase;
+  assert.ok(gallery.includes(`src="${image.src}"`) && fabricationDetails.includes(`src="${image.src}"`), 'Use the model collection in the gallery and showcase');
+  for (const heading of ['Project overview', 'Technical workflow', 'Technical skills and tools', 'More Than a Creative Process']) {
+    assert.ok(fabricationDetails.includes(`<h2>${heading}</h2>`), `The fabrication showcase should include ${heading}`);
+  }
+  assert.equal(workflow.length, 6, 'Show all six fabrication stages');
+  for (const [index, step] of workflow.entries()) {
+    assert.ok(fabricationDetails.includes(`<h3><span>${String(index + 1).padStart(2, '0')}</span>${escape(step.title)}</h3>`), `Number the ${step.title} stage`);
+  }
+  for (const content of [...overview, ...workflow.map(step => step.description), ...fabrication.stack, ...competencies, statement]) {
+    assert.ok(fabricationDetails.includes(escape(content)), 'Include the requested fabrication showcase copy');
+  }
+  const modelImage = await readFile(new URL(`../public${image.src}`, import.meta.url));
+  assert.equal(modelImage.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+  assert.deepEqual([modelImage.readUInt32BE(16), modelImage.readUInt32BE(20)], [image.width, image.height], 'Reserve the native model collection aspect ratio');
   const { default: ProjectPhotoGallery } = await server.ssrLoadModule('/src/components/ProjectPhotoGallery.tsx');
   const before = { src: '/before.webp', alt: 'Prototype before refinement', width: 1200, height: 900 };
   const after = { src: '/after.webp', alt: 'Prototype after refinement', width: 1200, height: 900, caption: 'Revised print' };

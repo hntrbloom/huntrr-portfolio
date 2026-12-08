@@ -58,6 +58,14 @@ type ProjectBreakdown = {
   transferableSkills: string;
 };
 
+export type ProjectShowcaseContent = {
+  image: ProjectPhoto;
+  overview: string[];
+  workflow: { title: string; description: string }[];
+  competencies: string[];
+  statement: string;
+};
+
 export type Project = {
   id: string;
   title: string;
@@ -68,6 +76,7 @@ export type Project = {
   stack: string[];
   notes?: string[];
   breakdown?: ProjectBreakdown;
+  showcase?: ProjectShowcaseContent;
   demoUrl?: string;
   codeUrl?: string;
   artifacts?: { label: string; url: string }[];
@@ -226,25 +235,43 @@ export const projects: Project[] = [
   },
   {
     id: 'miniature-3d-modeling-fabrication',
-    title: 'Miniature 3D Modeling & Fabrication',
+    title: '3D Modeling & Digital Fabrication',
     categories: ['3D Fabrication', 'Precision Design'],
     yearLabel: 'Hands-on fabrication',
+    subtitle: 'From digital concepts to tangible creations.',
     description: 'Designing, prototyping, and producing small-scale 3D-printed products with an emphasis on accuracy and surface quality.',
-    stack: ['3D Modeling', 'STL Workflows', 'Bambu Studio', 'Additive Manufacturing', 'Rapid Prototyping', 'Troubleshooting', 'Quality Inspection', 'Product Development'],
-    breakdown: {
+    stack: ['3D Modeling', 'Digital Sculpting', 'AI-Assisted Design', 'Tripo AI', 'Blender', 'SolidWorks', 'STL Workflows', 'Bambu Studio', 'Additive Manufacturing', 'FDM 3D Printing', 'Rapid Prototyping', 'Mesh Refinement', 'Hardware Troubleshooting', 'Quality Control', 'Iterative Product Development'],
+    showcase: {
+      image: {
+        src: '/images/projects/miniature-3d-modeling-fabrication/model-collection.png',
+        alt: 'A grid of small 3D models in grayscale and pastel colors, including charms, accessories, figures, and miniature objects.',
+        width: 1897,
+        height: 852,
+      },
       overview: [
-        'I use digital modeling and additive manufacturing workflows to develop miniature charms, decorative objects, and custom products. My process includes preparing 3D models, working with STL files, configuring print settings, troubleshooting print defects, refining designs, and inspecting finished products.',
-        'This work combines creative design with technical problem-solving, iterative prototyping, equipment troubleshooting, and quality control.',
+        'My experience in 3D modeling and digital fabrication bridges the gap between imagination, technology, and physical product development. I transform creative concepts, reference images, and intricate designs into three-dimensional objects that I can physically hold in my hand.',
+        'Through my independent business, NailsByHuntrr, I have developed an extensive collection of miniature designs, custom charms, decorative accessories, and character-inspired objects. My process combines AI-assisted modeling, digital sculpting, mesh refinement, print preparation, and physical manufacturing.',
+        'What makes this work particularly meaningful is the ability to take an idea that exists only digitally and turn it into a tangible, functional creation. Working at a miniature scale requires careful consideration of geometry, proportions, structural integrity, surface quality, and manufacturing limitations.',
+        'Each project presents a unique technical challenge that strengthens my problem-solving abilities, attention to detail, adaptability, and understanding of the relationship between digital design and physical production.',
       ],
-      process: [
-        'Prepare and size the digital model, then work with the STL file in Bambu Studio.',
-        'Configure print settings, produce a prototype, and inspect how the details translated to the physical part.',
-        'Adjust the model or print settings as needed, then reprint and inspect the revised result.',
+      workflow: [
+        { title: 'Concept Development', description: 'Develop ideas from sketches, reference images, customer requests, and original creative concepts.' },
+        { title: '3D Modeling', description: 'Translate concepts into three-dimensional geometry using AI-assisted modeling and digital sculpting tools.' },
+        { title: 'Model Refinement', description: 'Refine geometry, surface details, proportions, mesh quality, and structural features to prepare models for physical manufacturing.' },
+        { title: 'Print Preparation', description: 'Prepare STL files, determine model orientation, adjust slicing parameters, and optimize printing settings for miniature-scale production.' },
+        { title: 'Physical Fabrication', description: 'Manufacture the digital models using my Bambu Lab A1 3D printer, taking into consideration material behavior, dimensional accuracy, and surface quality.' },
+        { title: 'Quality Control & Iteration', description: 'Inspect physical prints, troubleshoot defects, refine designs, and repeat the manufacturing process as necessary to achieve the desired result.' },
       ],
-      tools: ['3D modeling tools and STL files', 'Bambu Studio', 'Bambu Lab A1 and filament'],
-      challenges: 'Fine features and surface defects are especially noticeable at this scale. I use the prototype to decide whether a change to the model or to the print settings will improve the next iteration.',
-      quality: 'I check the finished part for dimensional accuracy, surface quality, and whether the smallest details reproduce clearly.',
-      transferableSkills: 'Working from a model to an inspected part builds skills in digital fabrication, process troubleshooting, iterative testing, and quality assurance.',
+      competencies: [
+        'Precision and attention to detail when working with miniature geometry.',
+        'Identifying, diagnosing, and resolving hardware and software issues.',
+        'Understanding manufacturing constraints and material behavior.',
+        'Iterative testing and continuous product improvement.',
+        'Translating abstract requirements into tangible deliverables.',
+        'Independently managing an end-to-end product development workflow.',
+        'Integrating AI tools into practical manufacturing processes.',
+      ],
+      statement: "I don't just create digital models. I turn imagination into something I can physically hold in my hand.",
     },
     photos: [],
   },

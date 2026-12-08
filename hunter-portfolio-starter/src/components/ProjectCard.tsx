@@ -9,7 +9,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
   const [expanded, setExpanded] = useState(false);
   return (
     <article className="project-card">
-      {project.breakdown ? <ProjectPhotoGallery photos={project.photos ?? []} projectTitle={project.title} compact /> : <Link className={`project-art project-art-${(index % 4) + 1}`} to={`/projects/${project.id}`} aria-label={`View ${project.title} details`}>
+      {project.breakdown || project.showcase ? <ProjectPhotoGallery photos={project.photos ?? []} projectTitle={project.title} featured={project.showcase?.image} compact /> : <Link className={`project-art project-art-${(index % 4) + 1}`} to={`/projects/${project.id}`} aria-label={`View ${project.title} details`}>
         <ProjectArtwork project={project} />
       </Link>}
       <div className="project-content">
