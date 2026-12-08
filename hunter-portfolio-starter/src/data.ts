@@ -36,37 +36,50 @@ export const japanTrip = {
   ],
 };
 
-export type Category = 'Software' | 'AI & Data' | 'Making';
+export const projectCategories = ['Software', 'AI & Data', '3D Fabrication', 'Precision Design'] as const;
+export type Category = (typeof projectCategories)[number];
 
 export type ProjectPhoto = {
   src: string;
   alt: string;
-  caption: string;
+  caption?: string;
   width: number;
   height: number;
+};
+
+export type ProjectGalleryEntry = ProjectPhoto | { before: ProjectPhoto; after: ProjectPhoto };
+
+type ProjectBreakdown = {
+  overview: string[];
+  process: string[];
+  tools: string[];
+  challenges: string;
+  quality: string;
+  transferableSkills: string;
 };
 
 export type Project = {
   id: string;
   title: string;
-  category: Category;
+  categories: [Category, ...Category[]];
   yearLabel: string;
-  subtitle: string;
+  subtitle?: string;
   description: string;
   stack: string[];
-  notes: string[];
+  notes?: string[];
+  breakdown?: ProjectBreakdown;
   demoUrl?: string;
   codeUrl?: string;
   artifacts?: { label: string; url: string }[];
   screenshot?: string; // Public image path for the project screenshot.
-  photos?: ProjectPhoto[];
+  photos?: ProjectGalleryEntry[];
 };
 
 export const projects: Project[] = [
   {
     id: 'nailsbyhuntrr-ai-dashboard',
     title: 'NailsByHuntrr AI Business Dashboard',
-    category: 'AI & Data',
+    categories: ['AI & Data', 'Software'],
     yearLabel: 'Applied AI internship project · 2026',
     subtitle: 'Comparing AI development tools through a working business app',
     description:
@@ -106,7 +119,7 @@ export const projects: Project[] = [
   {
     id: 'ai-data',
     title: 'AI & Data Science Work',
-    category: 'AI & Data',
+    categories: ['AI & Data'],
     yearLabel: 'Internship experience',
     subtitle: 'Experimenting with data and machine learning',
     description:
@@ -121,7 +134,7 @@ export const projects: Project[] = [
   {
     id: 'business-tools',
     title: 'Creative Business Toolkit',
-    category: 'Software',
+    categories: ['Software'],
     yearLabel: 'Independent project',
     subtitle: 'Building small tools for real-world operations',
     description:
@@ -136,7 +149,7 @@ export const projects: Project[] = [
   {
     id: '3d-printing',
     title: '3D Design & Prototyping',
-    category: 'Making',
+    categories: ['3D Fabrication'],
     yearLabel: 'Hands-on engineering',
     subtitle: 'From digital models to physical objects',
     description:
@@ -151,7 +164,7 @@ export const projects: Project[] = [
   {
     id: 'huntrr-workspace',
     title: 'huntrr-workspace',
-    category: 'Software',
+    categories: ['Software'],
     yearLabel: 'Personal web app',
     subtitle: 'A personal dashboard for planning, habits, and creative projects',
     description:
@@ -186,6 +199,54 @@ export const projects: Project[] = [
         width: 2267, height: 2160,
       },
     ],
+  },
+  {
+    id: 'nailsbyhuntrr-precision-nail-design',
+    title: 'NailsByHuntrr — Precision Nail Design',
+    categories: ['Precision Design'],
+    yearLabel: 'Independent Creative Business',
+    description: 'Custom nail design and miniature craftsmanship demonstrating precision, consistency, and attention to detail.',
+    stack: ['Attention to Detail', 'Precision Craftsmanship', 'Quality Control', 'Color Theory', 'Material Handling', 'Fine Motor Skills', 'Product Design', 'Small Business Operations'],
+    breakdown: {
+      overview: [
+        'Through my independent business, NailsByHuntrr, I create custom nail designs that require intricate detail, careful measurements, material knowledge, and consistent craftsmanship. Each project involves design planning, color selection, miniature detailing, and quality inspection before completion.',
+        'This work demonstrates my ability to execute detailed processes, identify imperfections, refine designs, and maintain quality standards across individual products.',
+      ],
+      process: [
+        'Plan the design, check the measurements, and choose a cohesive color palette.',
+        'Build the design in stages, adding miniature details and checking consistency across the set.',
+        'Inspect each nail and refine any details that need correction before completing the set.',
+      ],
+      tools: ['Nail materials and color swatches', 'Measuring and fine-detail tools'],
+      challenges: 'A small change in placement, spacing, or color can stand out across a set. Comparing the pieces as I work helps me spot inconsistencies and adjust the design before finishing.',
+      quality: 'I check measurements, detail placement, color consistency, and the finish on each nail, then review the set as a whole.',
+      transferableSkills: 'Working at a miniature scale develops the same habits I use in technical work: following a repeatable process, spotting defects, and checking the result against the design.',
+    },
+    photos: [],
+  },
+  {
+    id: 'miniature-3d-modeling-fabrication',
+    title: 'Miniature 3D Modeling & Fabrication',
+    categories: ['3D Fabrication', 'Precision Design'],
+    yearLabel: 'Hands-on fabrication',
+    description: 'Designing, prototyping, and producing small-scale 3D-printed products with an emphasis on accuracy and surface quality.',
+    stack: ['3D Modeling', 'STL Workflows', 'Bambu Studio', 'Additive Manufacturing', 'Rapid Prototyping', 'Troubleshooting', 'Quality Inspection', 'Product Development'],
+    breakdown: {
+      overview: [
+        'I use digital modeling and additive manufacturing workflows to develop miniature charms, decorative objects, and custom products. My process includes preparing 3D models, working with STL files, configuring print settings, troubleshooting print defects, refining designs, and inspecting finished products.',
+        'This work combines creative design with technical problem-solving, iterative prototyping, equipment troubleshooting, and quality control.',
+      ],
+      process: [
+        'Prepare and size the digital model, then work with the STL file in Bambu Studio.',
+        'Configure print settings, produce a prototype, and inspect how the details translated to the physical part.',
+        'Adjust the model or print settings as needed, then reprint and inspect the revised result.',
+      ],
+      tools: ['3D modeling tools and STL files', 'Bambu Studio', 'Bambu Lab A1 and filament'],
+      challenges: 'Fine features and surface defects are especially noticeable at this scale. I use the prototype to decide whether a change to the model or to the print settings will improve the next iteration.',
+      quality: 'I check the finished part for dimensional accuracy, surface quality, and whether the smallest details reproduce clearly.',
+      transferableSkills: 'Working from a model to an inspected part builds skills in digital fabrication, process troubleshooting, iterative testing, and quality assurance.',
+    },
+    photos: [],
   },
 ];
 

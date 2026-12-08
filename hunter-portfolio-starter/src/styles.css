@@ -614,13 +614,24 @@ a.badge:hover { border-color: var(--gray); background: var(--lavender-fill); tex
 }
 .project-photo-gallery { margin-top: 24px; padding-top: 20px; border-top: 1px dotted var(--gray); }
 .project-photo-gallery > h3 { margin-bottom: 5px; }
+.project-breakdown-section { margin-top: 24px; padding-top: 20px; border-top: 1px dotted var(--gray); }
+.project-breakdown-section > h2, .project-photo-gallery > h2 { font-size: 14px; margin-bottom: 8px; }
 .project-gallery-help { color: var(--muted); font-size: 11px; }
+.project-gallery-empty { color: var(--accent); }
 .project-photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); align-items: start; gap: 16px; }
+.project-photo-pair { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 8px; }
 .project-photo { margin: 0; padding: 8px; border: 1px solid var(--gray); border-radius: 3px; background: var(--panel-2); min-width: 0; }
 .project-photo-button { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--border); background: var(--panel); }
 .project-photo-button img { display: block; width: 100%; height: auto; }
 .project-photo-button:hover .photo-enlarge { background: var(--lavender-fill); }
 .project-photo figcaption { padding: 10px 2px 2px; color: var(--accent); text-align: center; font: 12px/1.6 var(--font-mono); }
+.project-photo-pair img, .project-photo-gallery--card .project-photo-button img { aspect-ratio: 4 / 3; object-fit: contain; }
+.project-photo-gallery--card { display: grid; margin: 0; padding: 8px; border-top: 0; }
+.project-photo-gallery--card .project-gallery-empty { place-self: center; margin: 0; }
+.project-photo-gallery--card .project-photo-grid { display: flex; align-items: flex-start; align-self: center; gap: 8px; min-width: 0; overflow-x: auto; padding: 4px; }
+.project-photo-gallery--card .project-photo { flex: 0 0 108px; padding: 4px; }
+.project-photo-gallery--card .project-photo-pair { flex: 0 0 auto; grid-template-columns: repeat(2, 108px); }
+.project-photo-gallery--card figcaption { padding: 4px 0 0; font-size: 9px; }
 .project-lightbox { width: min(1040px, calc(100% - 24px)); max-width: calc(100% - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--gray); border-radius: 3px; background: var(--panel); color: var(--text); }
 .project-lightbox::backdrop { background: color-mix(in srgb, var(--charcoal) 85%, transparent); }
 .project-lightbox-content { padding: 14px; }

@@ -54,6 +54,33 @@ Dependency installation uses the committed `pnpm-lock.yaml`; `npm run ...` runs 
 
 The Japan scrapbook editor saves photos and captions through the local Vite development server. Commit `src/content/japan-photos.json` and the new files in `public/images/japan/` to publish them. The production site displays the saved gallery and lightbox; editing controls are available only locally.
 
+## Add photos to the precision design projects
+
+1. Save your product photos in the folder for the matching project:
+
+   | Project | Folder |
+   | --- | --- |
+   | NailsByHuntrr — Precision Nail Design | `public/images/projects/nailsbyhuntrr-precision-nail-design/` |
+   | Miniature 3D Modeling & Fabrication | `public/images/projects/miniature-3d-modeling-fabrication/` |
+
+2. In `src/data.ts`, find the project by its title and add an entry to its `photos` array. Use the public URL starting with `/images/`, the image's actual pixel dimensions, and a short alt description. The caption is optional. For example:
+
+   ```ts
+   photos: [
+     {
+       src: '/images/projects/nailsbyhuntrr-precision-nail-design/finished-set.webp',
+       alt: 'Describe the finished nail set shown in the photo',
+       width: 1200,
+       height: 900,
+       caption: 'Finished set',
+     },
+   ],
+   ```
+
+   For a comparison, add one entry with `before` and `after` keys, each containing a photo object like the example. The gallery keeps them together and labels them automatically. Use regular entries for finished products, close-ups, and process photos. The array order determines the thumbnail and viewer order.
+
+3. Preview the card and its project page locally. Commit the new image files and `src/data.ts` together to publish them.
+
 ## Tech
 
 React, TypeScript, Vite, plain CSS. No paid tools, UI kit, backend, database, or API keys required.

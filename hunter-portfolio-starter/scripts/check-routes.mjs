@@ -11,7 +11,7 @@ import { createServer } from 'vite';
 const server = await createServer({ cacheDir: path.join(os.tmpdir(), 'hunter-portfolio-route-check-cache'), optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom' });
 try {
   const { default: App } = await server.ssrLoadModule('/src/App.tsx');
-  const { projects, profile, skillGroups, experiences, education, japanTrip } = await server.ssrLoadModule('/src/data.ts');
+  const { projects, projectCategories, profile, skillGroups, experiences, education, japanTrip } = await server.ssrLoadModule('/src/data.ts');
   const { getPageMetadata, seoPages, site } = await server.ssrLoadModule('/src/seo.ts');
   const pages = [
     ['/', 'HELLO, WORLD_'], ['/about', 'A curious mind.'], ['/projects', 'Things I&#x27;ve'],
@@ -51,13 +51,37 @@ try {
   }
   const escape = value => value.replaceAll('&', '&amp;').replaceAll("'", '&#x27;').replaceAll('"', '&quot;');
   const gallery = render('/projects');
+  for (const filter of ['All', ...projectCategories]) assert.ok(gallery.includes(`>${escape(filter)}</button>`), `Gallery should offer the ${filter} filter`);
+  assert.ok(gallery.includes(`Showing ${projects.length} of ${projects.length} projects`), 'The initial project count should reflect the full collection');
   for (const project of projects) {
-    for (const content of [project.title, project.subtitle, project.description, ...project.stack]) {
+    for (const content of [project.title, project.subtitle, project.description, ...project.stack].filter(Boolean)) {
       assert.ok(gallery.includes(escape(content)), `Gallery should retain ${project.title} content`);
     }
     const details = render(`/projects/${project.id}`);
-    for (const note of project.notes) assert.ok(details.includes(escape(note)), `Detail page should retain ${project.title} notes`);
+    for (const note of project.notes ?? []) assert.ok(details.includes(escape(note)), `Detail page should retain ${project.title} notes`);
   }
+  for (const [id, categories] of [
+    ['nailsbyhuntrr-precision-nail-design', ['Precision Design']],
+    ['miniature-3d-modeling-fabrication', ['3D Fabrication', 'Precision Design']],
+  ]) {
+    const project = projects.find(item => item.id === id);
+    assert.deepEqual(project?.categories, categories, `Keep the intended filters for ${id}`);
+    const details = render(`/projects/${id}`);
+    for (const heading of ['Project overview', 'Design and production process', 'Tools and materials', 'Challenges and problem-solving', 'Quality control and attention to detail', 'Completed work gallery', 'Transferable technical skills']) {
+      assert.ok(details.includes(`<h2>${heading}</h2>`), `${id} should include ${heading}`);
+    }
+    for (const paragraph of project.breakdown.overview) {
+      assert.ok(details.includes(escape(paragraph)), `${id} should display its full overview`);
+    }
+    if (project.photos.length === 0) assert.ok(details.includes('Product photos coming soon.'), 'An empty gallery should explain that photos are pending');
+  }
+  const { default: ProjectPhotoGallery } = await server.ssrLoadModule('/src/components/ProjectPhotoGallery.tsx');
+  const before = { src: '/before.webp', alt: 'Prototype before refinement', width: 1200, height: 900 };
+  const after = { src: '/after.webp', alt: 'Prototype after refinement', width: 1200, height: 900, caption: 'Revised print' };
+  const comparison = renderToStaticMarkup(React.createElement(ProjectPhotoGallery, { photos: [{ before, after }], projectTitle: 'Prototype' }));
+  assert.ok(comparison.includes('class="project-photo-pair"'), 'Keep comparison photos together');
+  assert.ok(comparison.includes('Enlarge photo 1: Before — Prototype before refinement'), 'A missing caption should fall back to the alt description');
+  assert.ok(comparison.includes('<figcaption>After — Revised print</figcaption>'), 'Comparison stages should display alongside captions');
   for (const group of skillGroups) for (const skill of group.skills) assert.ok(render('/skills').includes(escape(skill)));
   for (const item of experiences) for (const content of [item.organization, item.role, item.dates, item.description, ...item.responsibilities, ...item.skills]) assert.ok(render('/experience').includes(escape(content)));
   assert.ok(render('/').includes(escape(profile.introduction)), 'Homepage introduction should be preserved');

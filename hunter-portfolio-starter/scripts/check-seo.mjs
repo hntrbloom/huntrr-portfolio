@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { preview } from 'vite';
+import { projects } from '../src/data.ts';
 
 const dist = new URL('../dist/', import.meta.url);
 const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-assert.equal(urls.length, 12, 'Sitemap should include all seven main pages and five project pages');
+const expectedPaths = ['/', '/about', '/projects', '/skills', '/experience', '/contact', '/resume', ...projects.map(project => `/projects/${project.id}`)];
+assert.deepEqual(urls.map(url => new URL(url).pathname).sort(), expectedPaths.sort(), 'Sitemap should include every main page and project');
 assert.ok(urls.includes('https://huntrr.dev/projects/huntrr-workspace'), 'Sitemap should include huntrr-workspace');
 assert.equal(new Set(urls).size, urls.length, 'Sitemap should not repeat pages');
 
