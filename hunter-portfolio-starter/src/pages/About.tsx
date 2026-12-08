@@ -17,7 +17,7 @@ export default function About() {
       <RetroBox title="3D Design & Printing" icon="✧" className="printing-section" id="3d-design-printing">
         <div className="printing-layout">
           <figure className="printing-photo">
-            <img src={printing.photo} alt="Hunter’s Bambu Lab A1 3D printer with multicolor filament spools and a pink print on the build plate." width="1152" height="1536" loading="lazy" decoding="async" />
+            <img src={printing.photo} alt="Hunter’s Bambu Lab A1 3D printer on a desk with filament spools mounted above it." width="1280" height="960" loading="lazy" decoding="async" />
             <figcaption>My Bambu Lab A1 ♡</figcaption>
           </figure>
           <div className="printing-copy">

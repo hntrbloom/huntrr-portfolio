@@ -21,7 +21,7 @@ export const profile = {
 };
 
 export const printing = {
-  photo: '/images/bambu-lab-a1.jpg',
+  photo: '/images/bambu-lab-a1.webp',
   paragraph: 'I got my first 3D printer in March 2026 and quickly became interested in creating my own designs. Since then, I’ve learned how to turn ideas into physical objects through 3D modeling, slicing, multicolor printing, testing, and troubleshooting. Each project gives me a chance to improve a design, solve technical problems, and learn more about how digital designs become real products.',
   skills: ['Bambu Lab A1', '3D Modeling', 'Rapid Prototyping', 'Troubleshooting'],
 };
