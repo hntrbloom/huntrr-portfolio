@@ -31,7 +31,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
           <span className="brand-icon" aria-hidden="true">♡</span>
           <span>huntrr's{' '}<span className="brand-space">folio</span><span className="brand-star" aria-hidden="true">✧</span></span>
         </Link>
-        <span className="header-tagline">software · creativity · a little nostalgia</span>
+        <span className="header-tagline">software · creativity</span>
         <div className="header-actions">
           <button type="button" className="icon-button" onClick={onToggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title="Toggle color theme">

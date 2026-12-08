@@ -444,7 +444,6 @@ a.badge:hover { border-color: var(--gray); background: var(--lavender-fill); tex
   .section-heading-row { align-items: start; }
   .skills-description { max-width: none; }
   .section-skills .section-heading-row { display: block; }
-  .page-location > span:last-child { display: none; }
   .footer-message { display: none; }
   .detail-art { height: 250px; }
 }

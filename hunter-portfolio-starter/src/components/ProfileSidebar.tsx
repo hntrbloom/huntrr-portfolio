@@ -54,6 +54,6 @@ export default function ProfileSidebar() {
         <div><dt>Favorite technologies</dt><dd><div className="tags">{['React', 'TypeScript', 'Python', 'Firebase'].map(skill => <Badge to="/skills" key={skill}>{skill}</Badge>)}</div></dd></div>
       </dl>
     </RetroBox>
-    <div className="sidebar-stickers" aria-label="Site badges"><Badge to="/skills">&lt;/&gt; made with React</Badge><Badge to="/about">♡ stay curious</Badge></div>
+    <div className="sidebar-stickers" aria-label="Site badges"><Badge to="/skills">&lt;/&gt; made with React</Badge><Badge to="/about">♡ stay weird</Badge></div>
   </aside>;
 }

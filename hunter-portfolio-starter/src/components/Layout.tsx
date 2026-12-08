@@ -37,7 +37,7 @@ export default function Layout() {
     <div className={`site theme-${theme}`}>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
-      <div className="page-location shell"><span>you are here: hunter’s space / <strong>{titles[location.pathname] ?? (location.pathname.startsWith('/projects/') ? 'Project details' : 'Page not found')}</strong></span><span aria-hidden="true">✧ welcome to my corner of the web ✧</span></div>
+      <div className="page-location shell"><span>you are here: hunter’s space / <strong>{titles[location.pathname] ?? (location.pathname.startsWith('/projects/') ? 'Project details' : 'Page not found')}</strong></span></div>
       <div className="profile-layout shell">
       <ProfileSidebar />
       <main id="main-content" ref={mainRef} className="page-main" tabIndex={-1}>
